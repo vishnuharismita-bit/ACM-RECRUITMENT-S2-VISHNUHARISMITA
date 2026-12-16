@@ -13,235 +13,58 @@ were actually failures,recall_score	How many actual failures were detected,f1_sc
 .Now load the dataset and read the csv file and get first five rows using head() function.
 
 Question-1 Compare and check generalization:
-First thing we need to input features and our target column.Where regression is linear regression and classification is a logistic regression.features contains 7 column as 
-per given question.create input regression X_reg contains features and target regression that is time_in_hospital column from dataset df.Next input classification X_cls 
-contains feature (7column) and time_in_hospital column.Target classification y_cls contains boolean value by checking readmitted column is less then a week.
+ The main aim of this question is to check whether both models can make good predictions on new, unseen data and not just on the data used for training. For this
+project, we use Linear Regression to predict the number of days a patient stays in the hospital and Logistic Regression to predict whether a patient will be
+readmitted.
+First, we divide the dataset into training and testing data. We use 80% of the data for training and the remaining 20% for testing. Training data helps the model 
+learn patterns and relationships between the input features and the target variable. Testing data is used to check how well the model performs on data it has not
+seen before.For Linear Regression, we compare the training and testing performance using MAE, MSE, RMSE and R². MAE tells us the average difference between the 
+actual and predicted hospital stay. MSE calculates the average squared prediction error, while RMSE gives the error in the original unit, which is days. R² explains
+how much variation in hospital stay is explained by the model.For Logistic Regression, we compare training and testing performance using accuracy, precision, recall,
+F1-score and ROC-AUC. These metrics help us understand how correctly the model identifies patients who may be readmitted.If the training and testing results are 
+close, it indicates that the model is generalizing well. If the training performance is much better than the testing performance, it may indicate overfitting. 
+If both performances are poor, the model may be underfitting.We also examine residual plots for Linear Regression. Residuals are the differences between actual 
+hospital stay values and predicted hospital stay values. A good residual plot should show points randomly scattered around zero. If the residuals show a clear
+pattern, it may indicate that the model is not capturing all the relationships in the data. Residuals also help us check whether the assumptions of Linear 
+Regression are reasonable.
 
-Split the data:In this step, we split our dataset into training data and testing data separately for Regression and Classification. First, we use train_test_split() to
-divide the regression input features (X_reg) and target values (y_reg) into training and testing sets. Here, X_train_reg stores 80% of the input features for training,
-X_test_reg stores 20% for testing, y_train_reg stores 80% of the actual hospital stay values, and y_test_reg stores the remaining 20%. We use test_size=0.2 to keep 20% 
-of the data for testing and random_state=42 to get the same split whenever we run the code. Next, we perform a separate split for classification using X_cls and y_cls. 
-We store the training input features in X_train_cls, testing input features in X_test_cls, training target values in y_train_cls, and testing target values in y_test_cls.
-Here, we also use test_size=0.2 and random_state=42. We use stratify=y_cls to maintain approximately the same proportion of each target class (0 and 1) in both training and
-testing data. Finally, we use .shape to display the number of rows and columns in each training and testing set. The main purpose of this step is to separate the data so that
-the model can learn from the training data and we can evaluate its performance using the unseen testing data.
+Question-2-Target and model choice:
+In this project, we have two different target variables, and each target has a different purpose.
+Regression – time_in_hospital:
+The first target is time_in_hospital, which represents the number of days a patient stays in the hospital. Our aim is to predict the hospital stay based on patient
+information. We use features such as lab procedures, medical procedures, medications, outpatient visits, emergency visits, inpatient visits and diagnoses. These 
+features may help us understand how a patient's medical requirements are related to hospital stay. Since the output is a numerical value, we use Linear Regression 
+to predict the number of days.
+Classification – readmission:
+The second target is readmission, which represents whether a patient returns to the hospital after being discharged. We use patient information such as previous 
+hospital visits, medications, procedures and diagnoses to identify patterns related to readmission. Since the output is a category rather than a numerical value, 
+we use Logistic Regression. It calculates the probability of readmission and converts it into a class using a selected threshold.Therefore, we use Linear Regression
+to predict hospital stay days and Logistic Regression to predict readmission because both targets require different types of predictions.Therefore, comparing 
+training and testing performance helps us understand whether both models can make reliable predictions on new patient data.
 
-Train Linear Regression:In this step, we first handle missing values in the regression input features using SimpleImputer. We import SimpleImputer from Scikit-learn and 
-create an imputer using strategy="median", which means missing values are replaced with the median value of each column. Next, we use fit_transform() on X_train_reg to 
-calculate the median values from the training data and replace the missing values. We use transform() on X_test_reg to replace missing values using the same median values 
-calculated from the training data, so that information from the testing data does not affect training. After handling missing values, we create a Linear Regression model 
-using LinearRegression() and store it in linear_model. Then, we use fit() to train the model using X_train_reg (training input features) and y_train_reg (actual hospital 
-stay values). After training, we use predict() on X_train_reg to predict the hospital stay values for the training data and store them in reg_train_pred. Next, we use 
-predict() on X_test_reg to predict the hospital stay values for the testing data and store them in reg_test_pred. Finally, we print a message to confirm that the Linear 
-Regression model has been trained successfully.The main purpose of this step is to handle missing values, train the Linear Regression model and make predictions on both
-training and testing data so that we can compare its performance.
+Question-3 Linear Regression for time_in_hospital:
+The main aim of this question is to predict how many days a patient may stay in the hospital. First, we select the required input features and the target variable.
+The input features contain patient information, while time_in_hospital is the target we want to predict.Next, we divide the dataset into training and testing data.
+The training data is used to teach the model, and the testing data is used to check its performance on new data.First, we create a baseline model using Dummy 
+Regressor. It predicts the average hospital stay for every patient without learning relationships between the features. This gives us a simple result to compare 
+with our actual model.Next, we build and train a Linear Regression model. It learns how the input features are related to hospital stay and calculates an intercept
+and coefficients. The intercept represents the starting predicted value, while each coefficient explains how much the predicted hospital stay changes when its 
+corresponding feature increases by one unit, keeping other features constant.We evaluate the model using MAE, MSE, RMSE and R². These metrics help us understand 
+the prediction errors and how well the model explains hospital stay.We also create actual-versus-predicted plots to compare actual values with predicted values. 
+Residual plots help us understand the prediction errors and check whether they are randomly distributed.Finally, we manually calculate MSE using five test rows by 
+finding the difference between actual and predicted values, squaring the differences and calculating their average. We compare this result with the Scikit-learn 
+MSE to verify our calculation.
 
-pipeline combines multiple machine learning steps into one workflow:In this step, we create a Logistic Regression model using a Pipeline, which combines multiple steps into
-one process. First, StandardScaler() scales all the input features into a similar range, and LogisticRegression() creates our classification model. We set max_iter=2000 to 
-allow enough iterations for the model to learn, class_weight="balanced" to give more importance to the less frequent class, and random_state=42 to get consistent results.
-Next, we use fit() to train the model using X_train_cls (training input features) and y_train_cls (actual training target values). After training, we use predict_proba() to
-calculate the probability of class 1 (patient readmission) for both training and testing data. We use [:, 1] to select the second column, which contains the probability of 
-class 1, and store the results in cls_train_prob and cls_test_prob. Then, we convert these probabilities into final predictions using a threshold of 0.5. If the probability
-is greater than or equal to 0.5, the prediction becomes 1; otherwise, it becomes 0. We use .astype(int) to convert True and False into 1 and 0. We store the training 
-predictions in cls_train_pred and testing predictions in cls_test_pred. Finally, we print a message to confirm that the Logistic Regression model has been trained 
-successfully.The main purpose of this step is to train the Logistic Regression model, calculate readmission probabilities and make predictions on both training and testing
-data.
-
-Compare training and testing performance:In this step, we create a comparison table using pd.DataFrame() to check the performance of Linear Regression and Logistic Regression
-on both training and testing data. First, we create a column called Model to display the names of both models. In the Training Score column, we use r2_score() to calculate 
-the R² score of Linear Regression, which tells us how well the model predicts hospital stay, and roc_auc_score() to calculate the ROC-AUC score of Logistic Regression, which
-tells us how well it distinguishes between the two classes. Next, in the Testing Score column, we calculate the same scores using the testing data to check how well both 
-models perform on unseen data. We also calculate additional metrics in the Training Additional Metric and Testing Additional Metric columns. For Linear Regression, we use
-mean_squared_error() and np.sqrt() to calculate RMSE, which measures the average prediction error in hospital stay days. For Logistic Regression, we use f1_score() to check 
-the balance between Precision and Recall. We use zero_division=0 to avoid errors when the score cannot be calculated. Finally, we use display(comparison) to display all the
-results in a single table. The main purpose of this step is to compare training and testing performance, check how well both models generalize to unseen data, and understand
-whether there is a large difference between their training and testing results.
-
-Analyze Linear Regression residuals:we create a residual plot to understand how accurately our Linear Regression model predicts hospital stay. First, we calculate the 
-residuals by subtracting the predicted hospital stay values (reg_test_pred) from the actual hospital stay values (y_test_reg). Residuals show the difference between actual
-and predicted values. Next, we use plt.figure(figsize=(8, 5)) to create a graph with a width of 8 and height of 5. Then, we use plt.scatter() to create a scatter plot where
-the X-axis represents the predicted hospital stay values and the Y-axis represents the residuals. We use alpha=0.3 to make the dots slightly transparent so that overlapping
-points are easier to see. After that, plt.axhline(y=0, color="red", linestyle="--") creates a red dotted horizontal line at zero to help us identify whether the predictions
-are above or below the actual values. We use plt.xlabel() to label the X-axis as Predicted Hospital Stay, plt.ylabel() to label the Y-axis as Residuals, and plt.title() to
-give the graph a title. Finally, plt.show() displays the graph. The main purpose of this step is to check how far the predicted values are from the actual values and
-understand whether the errors are randomly distributed around zero.
-
-Residual distribution:we create a histogram to understand how the residual values are distributed. First, plt.figure(figsize=(8, 5)) creates the graph with a width of 8 
-and height of 5. Next, sns.histplot(residuals, kde=True) displays the residual values as bars and adds a smooth curve to show their distribution. We use plt.xlabel() 
-and plt.ylabel() to label the X-axis as Residuals and Y-axis as Frequency. Then, plt.title() gives the graph a title, and plt.show() displays it. The main purpose is to 
-check how the prediction errors are distributed and whether they are approximately normal around zero.
-
-Calculate regression metrics:we evaluate the performance of our Linear Regression model using R², RMSE and MAE. First, print() displays the heading of our results. We use
-r2_score() to calculate the Training R² by comparing the actual training values (y_train_reg) with the predicted training values (reg_train_pred). Similarly, we calculate 
-Testing R² using the actual testing values (y_test_reg) and predicted testing values (reg_test_pred). R² tells us how well the model explains the variation in hospital stay. 
-Next, we use mean_squared_error() with np.sqrt() to calculate Training RMSE and Testing RMSE, which measure the prediction error in hospital stay days. Then, we use
-mean_absolute_error() to calculate Training MAE and Testing MAE, which show the average absolute difference between actual and predicted hospital stay values. Finally, we
-compare the training and testing results to understand how well our model performs on unseen data.The main purpose of this step is to check the prediction accuracy of 
-Linear Regression and understand how well the model generalizes to new data.
-
-
-QUESTION-2 Targets and model choice
-Explore relationships between features and hospital stay:In this step, we calculate the correlation between the input features and hospital stay. First, we select all the 
-features and time_in_hospital from the dataset and use .corr() to find their relationships. We store the results in regression_corr. Finally, we select the correlation values
-related to hospital stay and use sort_values(ascending=False) to arrange them from highest to lowest. The main purpose is to identify which features are more positively or 
-negatively related to hospital stay.
-
-Visualize feature relationships with hospital stay:
-Lab procedure vs hospital Stay:create graph of widht 8 and height 5.regplot() creates a regression plot ,it displays individual data points and a regression line
-scatter_kws controls the appearance of the scattered points.alpha controls the transparency of the points.select 300 rows randomly.create title to the graph and plot the graph.
-
-Medications vs hospital stay:
-create graph of widht 8 and height 5.regplot() creates a regression plot ,it displays individual data points and a regression line scatter_kws controls the appearance
-of the scattered points.alpha controls the transparency of the points .select 300 rows randomly .create title of the graph and plot the graph.
-
-Previous inpatient visits vs hospital stay:
-we create a boxplot using sns.boxplot() to compare previous inpatient visits (number_inpatient) with hospital stay (time_in_hospital). The X-axis shows previous inpatient 
-visits, and the Y-axis shows hospital stay in days. We use plt.figure() to set the graph size, plt.title() to give the graph a title, and plt.show() to display it. 
-The main purpose is to understand whether previous hospital visits are related to hospital stay duration.
-
-Explore relationships with readmission:
-Create a readmission column for visualization.
-Readmission rate by previous inpatient visits:
-create graph with  width 9 and 5 height.groupby group the row that we have same value and we specify we want bar graph between
-n.of inpatient and readmisssion column.give title to the graph.label x-axis and y-axis and display the graph.
-
-Readmission rate by emergency visits:
-create graph with  width 9 and 5 height.groupby group the row that we have same value and we specify we want bar graph between
-emergency visitors and readmisssion column.give title to the graph.label x-axis and y-axis and display the graph.
-Compare number of medications by readmission status using boxplot.
-
-Compare feature correlations:
-create graph with width 10 and height 7.correlation tells us how two columns are related between features input columns used for prediction 
-and time_in_hospital target for regression predicting hospital stay, readmission_30 target for classification predicting readmission
-heatmap is a graph that represents numerical values using different colours.anotation is True means display the numerical correlation values 
-inside each heatmap box.cmap(colour map) specifies the colour scheme used in the heatmap.fmt display only 2 digit after decimal
-Blue shades negative correlation.Red shades positive correlation.Lighter shades represent values closer to zero.
-Linear Regression used for Predicts numerical values	,Used for regression,Evaluated using MAE, MSE, RMSE and R²
-Logistic Regression used for Predicts class probabilities,Used for classification,Evaluated using accuracy, precision, recall, F1 and ROC-AUC
-
-QUESTION-3 Linear Regression for time_in_hospital
-Create a baseline model:baseline model is a very simple model that we create before using advanced machine learning models.
-dummy is a module containing simple baseline models.DummyRegressor makes predictions using a basic strategy instead of learning relationships
-between input features and the target.creates a simple baseline regression model that predict mean value which is stored in baseline_model.
-Then fit the baseline_model using X_train_reg and y_train_reg.Then predict the model using predict method.Then calculate the mae ,mse,rmse,r2
-between predicted value and y_test_reg.
-
-Evaluate Linear Regression:calculate mae,mse,rmse,r2 between y_test_reg Contains the actual testing values reg_test_pred contains the 
-predicted testing values and store it in linear_mae,linear_mse,linear_rmse,linear_r2 respectively.Mean Absolute Error tells us the
-average difference between the actual values and predicted values.mse (mean sqaure error calculates the average of the squared differences between actual
-and predicted values.rmse (root mean square error) is square root of MSE.r2_score how well our model performs compared with simply predicting the average 
-of the actual testing values.
-
-Compare both model:compare baseline model and Linear regression model.Here using pd.dataframe used to create rows and columns and inside it in dictionary
-first creating model column in that it contains baseline model, linear regression model.Next MAE,MSE,RMSE,R2 Score for both models.
-Display the fitted equation:Linear Regression follows this equation Y = b0+b1X1+b2X2+------+b_nX_n. where y is predicted value, b0 is intercept
-b1,b2-- are coffiecient.X1,X2 are the input features.First retrieves the intercept value learned by the model using intercept_.
-d.dataframe creates tabel coefficient with rows and column inside it we create dictionary where it has column.first column feature that inputs,
-next column is our cofficient.
-
-Actual vs Predicted plot:create graph with width 7 and height 5.create scatter graph between actual value and predicted value.alpha contol the
-transparency of graph.We will plot y_test_reg.min(),y_test_reg.min() in x-axis and y_test_reg.max(), y_test_reg.max()]in y-axis.label x-axis
-,label y-axis, give title to the graph ,display the graph.
-
-Residual plot:residual is difference between the actual value and the predicted value.create a graph of width 7 and height 5.creates a scatter
-plot using predicted values and residuals and alpha gives transparency.Also Draw horizontal line across the graph where y=0 mean Places the line at zero.
-then label x-axis,label y-axis, give title to the graph ,display the graph.
-
-Residual distribution:create graph of width 7 and height 5.histogram shows how frequently values occur between residuals.Bins are the groups or intervals
-into which values are divided. KDE=True means Kernel Density Estimation ,it adds a smooth curve over the histogram.Then label  x-axis, label y-axis ,
-give title to the graph.Now display the graph.
-
-Manually verify MSE for five test rows:pd.datframe creates a table manual_check with rows and columns where in dictionary its mentioned actual and predicted as column name
-actual coulmn contains y_test_reg actual target values from our testing dataset selecting from index 0 to 4.Predicted column contains 
-reg_test_pred is the predicted hospital stay selecting from index 0 to 4.calculate square error where Squared error is a new column it conatin 
-difference between actual and predicted column in manual_check.Now display the table.Calculate Manual MSE .It is mean of square error.
-calculate MSE using build in function.
-
-QUESTION-4-Logistic Regression:
-Create a baseline classification model:In this step, we create a baseline classification model using DummyClassifier. First, we import DummyClassifier from the
-Scikit-learn dummy module, which contains simple models that follow basic prediction rules. We also import confusion_matrix and classification_report to evaluate
-the model. Next, we create the model using DummyClassifier(strategy="most_frequent"). Here, most_frequent means the model always predicts the class that appears
-most frequently in the training target values. Then, we use fit() to train the model with X_train_cls, which contains the training input features, and y_train_cls,
-which contains the actual training target values. The model checks which class appears most frequently and remembers it. After that, we use predict() with X_test_cls
-to make predictions on the testing input features, and store the predicted values in baseline_cls_pred. Finally, we compare the actual testing values (y_test_cls)
-with the predicted values (baseline_cls_pred) and calculate Accuracy, Precision, Recall and F1 Score. Accuracy checks how many predictions are correct overall,
-Precision checks how many predicted positive cases are actually positive, Recall checks how many actual positive cases are correctly identified, and F1 Score balances 
-Precision and Recall. We use zero_division=0 to avoid errors when the model does not predict any positive cases. The main purpose of creating this baseline model is to 
-compare its performance with Logistic Regression and check whether Logistic Regression performs better than this simple prediction method.
-
-Splitting Training Data into Training and Validation Sets:In this step, we split the already separated training data again into two parts. a training subset and a 
-validation set. We use train_test_split() to divide X_train_cls, which contains the training input features, and y_train_cls, which contains the actual training target 
-values. We store the new training input features in X_train_sub, the validation input features in X_val, the new training target values in y_train_sub, and the validation 
-target values in y_val. We set test_size=0.2, which means 20% of the existing training data is used for validation and the remaining 80% is used for training. We use 
-random_state=42 to get the same split whenever we run the code. We use stratify=y_train_cls to maintain approximately the same proportion of each target class in both the 
-training subset and validation set. The main purpose of this step is to use the training subset to train the model and the validation set to check its performance and choose
-the best settings before testing it on the final test data.
-
-Train Logistic Regression and select the threshold:In this step, we create a Logistic Regression model using a Pipeline, which combines multiple steps into one process. 
-First, StandardScaler() scales the input features into a similar range, and LogisticRegression() creates our classification model. We use max_iter=2000 to allow enough 
-iterations for the model to learn, class_weight="balanced" to give more importance to the less frequent class, and random_state=42 to get consistent results. Next, we use 
-fit() to train the model with X_train_sub (training input features) and y_train_sub (actual training target values). After training, we use predict_proba() to calculate the
-probability of class 1, which represents patient readmission, in the validation data. Then, we create different threshold values from 0.1 to 0.9 with a step of 0.01 using
-np.arange(). We create an empty list called threshold_results to store the results. Using a for loop, we check each threshold one by one. If the probability is greater than
-or equal to the threshold, it predicts 1; otherwise, it predicts 0. We use .astype(int) to convert True and False into 1 and 0. For every threshold, we calculate F1 Score,
-Precision and Recall and store all the results in the list using append(). After that, we convert the list into a DataFrame using pd.DataFrame() and display the top 10
-results by sorting the F1 Score from highest to lowest. Finally, we use idxmax() to find the row with the highest F1 Score and loc[] to select its corresponding threshold 
-value. We store it in best_threshold and print it. The main purpose of this step is to find the threshold that gives the highest F1 Score and balances Precision and Recall
-before evaluating our model on the final testing data.
-
-Train the final Logistic Regression model:In this step, we train our final Logistic Regression model using fit() with X_train_cls, which contains all the training input 
-features, and y_train_cls, which contains the actual training target values. Here, the model learns the relationship between the input features and the target values using
-the complete training data. Next, we use predict_proba() with X_test_cls to calculate the probability of each patient being readmitted. We use [:, 1] to select the second 
-column, which contains the probability of class 1 (readmission), and store it in cls_test_prob. After that, we convert these probabilities into final predictions by comparing
-them with best_threshold, which we selected earlier using the validation data. If the probability is greater than or equal to the best threshold, it gives True (1); otherwise
-,it gives False (0). We use .astype(int) to convert True and False into 1 and 0, and store the final predictions in cls_test_pred. The main purpose of this step is to train
-the final model using all the training data and predict whether each patient will be readmitted or not using the selected threshold.
-
-Evaluate the model:In this step, we evaluate how well our final Logistic Regression model performs on the testing data. Here, y_test_cls contains the actual answers of the
-test patients, and cls_test_pred contains the predictions made by our model. First, we use confusion_matrix() to compare the actual and predicted values and check the
-correctly and incorrectly predicted cases. Next, we use classification_report() to display the Precision, Recall, F1 Score and other classification performance details 
-for each class. Then, we calculate Accuracy, which tells us the overall percentage of correct predictions, Precision, which checks how many predicted positive cases are 
-actually positive, Recall, which checks how many actual positive cases are correctly identified, and F1 Score, which balances Precision and Recall. Finally, we use 
-roc_auc_score() to calculate the ROC-AUC score using y_test_cls and cls_test_prob. It measures how well the model can distinguish between the two classes using 
-predicted probabilities. We use zero_division=0 to avoid errors when a metric cannot be calculated. The main purpose of this step is to evaluate the final model's
-performance and understand how accurately it predicts patient readmission using the testing data.
-
-Confusion matrix visualization:In this step, we visualize the confusion matrix using a heatmap to understand the model's predictions clearly. First, we use confusion_matrix()
-to compare the actual test values (y_test_cls) with the predicted values (cls_test_pred) and store the result in cm. Next, we use plt.figure(figsize=(6, 4)) to create a graph
-with a width of 6 and height of 4. Then, we use sns.heatmap() to display the confusion matrix as a heatmap. We use annot=True to show the numbers inside each box, fmt="d" to
-display them as whole numbers, and cmap="Blues" to give the graph different shades of blue. We use xticklabels to give names to the X-axis columns and yticklabels to give
-names to the Y-axis rows, showing Not Readmitted and Readmitted. After that, plt.xlabel() gives the X-axis the name Predicted, plt.ylabel() gives the Y-axis the name Actual,
-and plt.title() gives the graph its title. Finally, plt.show() displays the confusion matrix graph. The main purpose of this step is to visually understand how many patients 
-were correctly and incorrectly classified as readmitted or not readmitted by our Logistic Regression model.
-
-Interpret coefficients using odds ratios:In this step, we find the coefficients and odds ratios to understand how each input feature affects the prediction of patient
-readmission. First, we use logistic_model.named_steps["model"].coef_[0] to access the Logistic Regression model inside the Pipeline and get the coefficients learned by the
-model for each input feature. We store these values in logistic_coefficients. Next, we create a DataFrame using pd.DataFrame() with three columns. The first column, Feature, 
-contains the names of all input features from X_cls.columns. The second column, Coefficient, stores the coefficient value corresponding to each feature. The third column,
-Odds Ratio, uses np.exp() to calculate the exponential of each coefficient. The odds ratio helps us understand how each feature is related to the chances of readmission.
-An odds ratio greater than 1 indicates a positive relationship, while a value less than 1 indicates a negative relationship. Finally, we use sort_values() to arrange the 
-features based on their odds ratios from highest to lowest and use display() to show the final table. The main purpose of this step is to understand which input features 
-have a positive or negative relationship with patient readmission.
-
-Manually calculate one patient's predicted probability:n this step, we manually calculate the readmission probability of the first patient in the testing dataset and 
-compare it with Scikit-learn's prediction. First, we use X_test_cls.iloc[[0]] to select the first patient's input features from the testing data. The double square brackets
-keep the selected data in DataFrame format. Next, we use named_steps to access the individual steps inside our Pipeline. We access StandardScaler() and store it in scaler,
-and access the Logistic Regression model and store it in model. Then, we use scaler.transform(patient) to scale the first patient's input values using the same scaling method
-used during training. After that, we calculate the value of z by multiplying each scaled input feature with its corresponding coefficient using np.dot() and adding the
-intercept value. Next, we use the sigmoid formula 1 / (1 + np.exp(-z)) to convert the calculated z value into a probability between 0 and 1 and store it in manual_probability.
-Finally, we use predict_proba(patient)[0, 1] to calculate the same patient's readmission probability using Scikit-learn. Here, 0 selects the first patient and 1 selects the
-probability of class 1 (readmission). We print both probabilities to compare them. The main purpose of this step is to understand how Logistic Regression calculates
-probability manually and verify that our manual calculation gives the same result as Scikit-learn.
-
-Compare baseline and Logistic Regression:In this step, we compare the performance of our Baseline model and Logistic Regression model. First, we create a dictionary called
-logistic_results to store the Logistic Regression model's performance metrics, such as Accuracy, Precision, Recall, F1 Score and ROC-AUC. We calculate these values by 
-comparing the actual testing answers (y_test_cls) with the predicted answers (cls_test_pred). For ROC-AUC, we use cls_test_prob, which contains the predicted probabilities.
-Next, we create another dictionary called baseline_results to store the Baseline model's performance metrics. Here, we compare the actual testing answers (y_test_cls) with 
-the Baseline model's predictions (baseline_cls_pred). We use np.nan for ROC-AUC because the Baseline model always predicts the same majority class, so it does not provide 
-different probability scores to properly evaluate its ability to distinguish between the two classes. After that, we use pd.DataFrame() to combine both dictionaries into a
-single table called final_comparison. Finally, we use display() to show the comparison table. The main purpose of this step is to compare both models using different
-performance metrics and understand whether Logistic Regression performs better than the simple Baseline model.
-
-
-
-
+Question-4 Logistic Regression:
+The main aim of this question is to predict whether a patient will be readmitted to the hospital using patient information. First, we select the input features and 
+the classification target. We also use time_in_hospital as an additional input feature because hospital stay duration may provide useful information about 
+readmission.Next, we divide the dataset into training and testing data. We use StandardScaler to bring the input features to a similar scale so that features with 
+larger numerical values do not dominate the model.First, we create a baseline classifier to get a simple reference result. Then, we build and train the Logistic 
+Regression model using the training data.Logistic Regression calculates the probability of a patient belonging to the positive class. The probability ranges from 0
+to 1. We use a threshold to convert this probability into a final prediction, such as readmitted or not readmitted.We also calculate odds ratios from the model 
+coefficients. They help us understand how each input feature increases or decreases the odds of readmission when other features remain constant.To evaluate the model
+, we use a confusion matrix, accuracy, precision, recall, F1-score and ROC-AUC. These metrics help us understand the correct and incorrect predictions made by the 
+model.We also try different thresholds using validation data and select a suitable threshold based on the F1-score. We do not use the testing data to select the
+threshold because it must be kept separate for final evaluation.Accuracy alone can be misleading when one class has many more patients than the other. A model may
+achieve high accuracy by predicting the majority class but fail to identify readmitted patients. Therefore, we also consider precision, recall and F1-score to 
+understand the model's performance better.
