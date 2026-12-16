@@ -1,7 +1,7 @@
 TASK-3 Steel Defect Classification:
 To identifying different types of defects in steel plates using Machine Learning.Here Decision Tree and Random Forest models to predict the seven types of steel defects.
 compare both models and find which one gives better predictions.
-Then import libraies such as NumPy and Pandas are used to handle numerical data and organise the dataset. Matplotlib and Seaborn are used to create graphs. 
+Then import libraries such as NumPy and Pandas are used to handle numerical data and organise the dataset. Matplotlib and Seaborn are used to create graphs. 
 Train_test_split divides the data into training and testing sets. Decision Tree and Random Forest are used to build classification models. Accuracy, precision, recall,
 F1-score, confusion matrix and classification report are used to evaluate model performance.
 
