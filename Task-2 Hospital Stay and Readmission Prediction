@@ -1,4 +1,5 @@
 TASK-2 HOSPITAL STAY AND READMISSION PREDICTION
+
 During admission how many days patient is staying in hospital and whether patient is readmitting withing 2 week.This can be done with linear regression and logistic 
 regression.How many days patient is staying in hospital is done using linear regression and patient's readmission is done using logistic regression.
 we created a linear regression model ,logistic regression using Scikit-learn or sk learn.Linear Regression is a machine learning algorithm is used to 
@@ -31,16 +32,23 @@ Regression are reasonable.
 Question-2-Target and model choice:
 In this project, we have two different target variables, and each target has a different purpose.
 Regression – time_in_hospital:
-The first target is time_in_hospital, which represents the number of days a patient stays in the hospital. Our aim is to predict the hospital stay based on patient
-information. We use features such as lab procedures, medical procedures, medications, outpatient visits, emergency visits, inpatient visits and diagnoses. These 
-features may help us understand how a patient's medical requirements are related to hospital stay. Since the output is a numerical value, we use Linear Regression 
-to predict the number of days.
+The first target is time_in_hospital, which represents the number of days a patient stays in the hospital. The main aim is to predict the hospital 
+stay based on the patient's medical information. For this, we use features such as num_lab_procedures, num_procedures, num_medications, number_outpatient,
+number_emergency, number_inpatient and number_diagnoses.These features help us understand how a patient's medical requirements and previous hospital visits may be
+related to the length of their hospital stay. For example, the number of procedures and medications may provide useful information about the patient's treatment 
+requirements. Similarly, previous inpatient and emergency visits may help identify patterns related to hospital stay.Since the target contains numerical values
+representing the number of days, we use Linear Regression. It learns the relationship between the input features and the target variable and predicts a numerical 
+value.
 Classification – readmission:
 The second target is readmission, which represents whether a patient returns to the hospital after being discharged. We use patient information such as previous 
 hospital visits, medications, procedures and diagnoses to identify patterns related to readmission. Since the output is a category rather than a numerical value, 
 we use Logistic Regression. It calculates the probability of readmission and converts it into a class using a selected threshold.Therefore, we use Linear Regression
 to predict hospital stay days and Logistic Regression to predict readmission because both targets require different types of predictions.Therefore, comparing 
-training and testing performance helps us understand whether both models can make reliable predictions on new patient data.
+training and testing performance helps us understand whether both models can make reliable predictions on new patient data.Since readmission is a classification 
+problem, we use Logistic Regression. It calculates the probability of a patient belonging to a particular class and uses a threshold to classify the patient as 
+readmitted or not readmitted.
+Linear Regression and Logistic Regression are selected because the two target variables have different types of outputs. Linear Regression is suitable for predicting
+numerical values, such as the number of hospital stay days. Logistic Regression is suitable for predicting categories, such as whether a patient is readmitted or not.
 
 Question-3 Linear Regression for time_in_hospital:
 The main aim of this question is to predict how many days a patient may stay in the hospital. First, we select the required input features and the target variable.
