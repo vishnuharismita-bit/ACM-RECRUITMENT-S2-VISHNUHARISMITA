@@ -1,0 +1,43 @@
+TASK-1 Machine Failure Prediction:
+we using machines  in many industries.Out of 10 if 3 machines failed it is easy to handle but imagine if we have 100000 and more machines. If machine fail out of 10000
+how we will identify.To solve this kind of problems we need machine failure prediction.Before machine is going to fail we need to prdict it.So surely to predict this 
+we need details of every machine in industry.These information about machines is stored in X.Our target is to find machine failure.If 0 then machine did not fail
+and 1 machine failed.This can achieved with pipeline.It will first collect the raw data then clean and prepare them,then train the model,test model at last predict 
+the model.
+Import libraries:
+First, I imported the required libraries for this project. NumPy and Pandas are used for numerical calculations and handling the dataset. Matplotlib and Seaborn are
+used for creating graphs and visualizations. Scikit-learn libraries are used for splitting data, preprocessing, building machine learning models, tuning model
+parameters, and evaluating model performance. These libraries help us perform the complete machine learning process easily.
+
+Question-1-Train models and pick the best one:
+First, the main aim of this question is to train different machine learning models and find which model is better at predicting machine failures. Before training,
+divide the dataset into training and testing data. Training data is used to teach the model by giving it machine information and the corresponding failure results.
+Testing data is used to check whether the trained model can correctly predict the results for data it has not seen before.Since machine failures are very rare compared
+to machines that do not fail, the dataset is imbalanced. This can make the model concentrate more on predicting machines that do not fail. To handle this, use class
+balancing so that the model gives importance to both classes.After that, trained different classification models and checked their performance using a confusion
+matrix, accuracy, precision, recall, F1-score, ROC-AUC and PR-AUC. Each metric helps us understand a different part of the model's performance. For example, precision
+tells us how many predicted failures were actually failures, while recall tells us how many actual failures the model was able to identify. Tried different
+decision thresholds using validation data to find a suitable threshold that gives a better F1-score. Finally,compared the results of all the models and selected 
+the best-performing model. The selected model can then be used to predict whether a new machine is likely to fail or not.
+
+Question-2 Understand and clean the data:
+First, tried to understand what information is available in the dataset and what we are trying to predict. The dataset contains different machine details, such
+as air temperature, process temperature, rotational speed, torque and tool wear. Using these details, our aim is to predict whether a machine will fail or not.
+To understand the dataset, checked its shape, column names and data types. This helped me to understand how many rows and columns are present and what type of 
+information each column contains.Next, I checked for missing values to find whether any information was unavailable. I also checked duplicate rows because repeated
+rows may affect the analysis. Then used statistical descriptions to understand the values in the numerical columns and checked categorical columns separately.
+After that,removed duplicate rows and checked the number of machines that failed and did not fail using the target column. Also calculated the failure
+percentage to understand how rare machine failures are in the dataset.Finally,checked the data for possible problems and prepared the cleaned dataset for further
+visualization and model training. This step is important because using properly checked data helps us get more reliable results.
+
+Question-3 Explore the data and prepare it for models:
+First, explored the dataset using different plots to understand the relationship between machine information and machine failures. created at least five
+visualizations, such as bar charts, histograms, box plots and scatter plots. These plots helped me understand the distribution of different features and how failed
+machines differ from machines that did not fail.After observing the graphs, identified three important findings from the dataset. These findings explain the
+patterns I noticed in the machine details and how they are related to machine failures.Next, created at least three new columns using the existing features. 
+This process is called feature engineering. The purpose of creating these columns is to get additional information from the existing data that may help the model 
+make better predictions. After creating them, checked whether these new features were useful.Finally, prepared the dataset for machine learning by applying
+encoding and scaling wherever required. Encoding is used to convert categorical values into numerical values, while scaling is used to bring numerical features 
+into a similar range.combined these preprocessing steps into a single Scikit-learn Pipeline. This makes the preprocessing process easier and more organized.
+It also prevents data leakage because the pipeline learns the required preprocessing information from the training data and applies the same transformations to 
+the testing data. This ensures that the testing data is not used while training the preprocessing steps.
