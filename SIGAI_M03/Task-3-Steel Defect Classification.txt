@@ -1,0 +1,51 @@
+TASK-3 Steel Defect Classification:
+To identifying different types of defects in steel plates using Machine Learning.Here Decision Tree and Random Forest models to predict the seven types of steel defects.
+compare both models and find which one gives better predictions.
+Then import libraries such as NumPy and Pandas are used to handle numerical data and organise the dataset. Matplotlib and Seaborn are used to create graphs. 
+Train_test_split divides the data into training and testing sets. Decision Tree and Random Forest are used to build classification models. Accuracy, precision, recall,
+F1-score, confusion matrix and classification report are used to evaluate model performance.
+
+Question-1 Compare and choose:
+In this question, two machine learning models, Decision Tree and Random Forest, are built and compared to classify steel plates into seven different defect types.
+The main aim is to understand how well both models can identify different defects and determine which model gives better predictions.First, both models are trained
+using the training data so that they can learn the patterns and relationships between the input features and the defect types. After training, the validation data is
+used to check how well the models perform on data they have not learned from. Their performance is compared using accuracy, precision, recall and F1-score.
+Accuracy shows the total number of correct predictions, while precision tells how many predicted defect types are actually correct. Recall shows how many of the
+actual defects are successfully identified by the model. F1-score combines precision and recall to give a balanced measure of performance.A confusion matrix is 
+also used to understand the correct and incorrect predictions for each of the seven defect types. It helps identify which defect types are classified correctly and
+which are confused with other categories. More attention is given to defect types with fewer samples because they may be harder for the models to predict accurately.
+Finally, the performance of both models is compared based on the evaluation results. The better-performing model is selected, and the test dataset is used for
+final evaluation. This helps check whether the selected model can make accurate predictions even on new steel plate data.
+
+Question-2 Understand and prepare the data:
+The main aim of this question is to understand the Steel Plates Faults dataset and prepare it properly before building the machine learning models. First, the
+dataset is loaded from the UCI repository. It contains 1,941 records, 27 numerical input features and 7 different defect types: Pastry, Z-Scratch, K-Scratch, Stains,
+Dirtiness, Bumps and Other Faults.
+First, the dataset is checked to understand its structure, including the number of rows, columns and data types. The column names are also checked to understand the
+information available. Next, missing values and duplicate records are checked because they can affect the quality of the data and model predictions. Statistical
+information is also examined to understand the distribution of numerical features.
+Next, the number of steel plates belonging to each defect type is checked. This helps to understand how the seven defect types are distributed and whether some
+categories have more records than others. This is important because defect types with fewer samples may be harder for the models to predict correctly.
+The original target data contains seven separate columns, where each column represents one defect type. These columns are converted into a single target column so
+that every steel plate has one corresponding defect name. The maximum value in each row is used to identify the defect type marked for that particular record.
+After preparing the target, the input features and target labels are stored separately. Missing values and the final shapes are checked again to make sure the data
+is ready for model training.Finally, the dataset is divided into training, validation and testing sets. Training data is used to teach the models, validation data 
+is used to compare their performance and try different settings, and testing data is used for the final evaluation. Stratified splitting is applied to maintain 
+approximately the same proportion of all seven defect types in each set. A fixed random seed is also used to make sure the same data split can be reproduced 
+whenever the code is executed.
+
+Question-3-Explore and build models:
+The main aim of this question is to explore the dataset, understand the patterns in the features and build machine learning models to classify different steel
+defects. Before training the models, the dataset is explored using different visualizations. At least five plots are created to understand the distribution of the
+seven defect types, compare numerical features and observe relationships between different features.These visualizations help to understand how the data is
+distributed and identify any noticeable patterns or differences between the defect types. By observing the plots, three important findings about the dataset are 
+identified. These findings provide a better understanding of the data before building the models.After exploring the dataset, two classification models, Decision
+Tree and Random Forest, are built. A Decision Tree makes predictions by checking different conditions based on the feature values and dividing the data into smaller
+groups. Random Forest creates multiple Decision Trees and combines their predictions to produce the final result. This helps in making more stable predictions.
+Next, both models are trained using the training data so that they can learn the patterns related to each defect type. Their performance is then checked using the
+validation data. Different model settings are also tried to understand how changing the parameters affects the predictions and performance.Since the dataset 
+contains an unequal number of records for the seven defect types, balanced class weights are used. This gives more importance to defect types with fewer samples
+during training and helps the models identify less common defect categories.Finally, both models are compared using accuracy, precision, recall and F1-score. 
+Their confusion matrices are also examined to understand which defect types are correctly predicted and which are misclassified. Feature importance is checked to 
+identify which input features contribute more towards predicting steel defects.Based on the evaluation results, both models are compared and the better-performing
+model is selected for classifying the different types of steel defects.
