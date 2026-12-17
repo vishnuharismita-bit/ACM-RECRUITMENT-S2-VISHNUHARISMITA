@@ -1,0 +1,7 @@
+Task-2-Hospital stay and readmission Prediction:
+Required libraries:
+numpy
+pandas
+matplotlib
+seaborn
+scikit-learn
