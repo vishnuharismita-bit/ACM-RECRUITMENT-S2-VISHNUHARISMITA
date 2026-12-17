@@ -1,0 +1,7 @@
+Task-1 Machine Failure Prediction:
+Required Libraries:
+numpy
+pandas
+matplotlib
+seaborn
+scikit-learn
