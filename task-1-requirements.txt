@@ -1,0 +1,18 @@
+Task-1 Machine Failure Prediction:
+NumPy (numpy) is used for numerical calculations and working with arrays. Pandas (pandas) is used to load, organize, manipulate and analyse the dataset in the form of
+rows and columns. Matplotlib (pyplot) is used to create graphs and visualizations to understand the data, while Seaborn (sns) is used to create more attractive and 
+informative statistical graphs such as heatmaps and count plots.From Scikit-learn, several modules are imported for building and improving the machine learning models.
+train_test_split is used to divide the dataset into training and testing data, and GridSearchCV is used to find the best model settings by trying different 
+combinations. ColumnTransformer is used to apply different preprocessing methods to different columns, while Pipeline combines preprocessing and model training into a
+single process. StandardScaler is used to bring numerical values into a similar scale, and OneHotEncoder converts categorical text values into numerical form so that 
+machine learning models can understand them. SimpleImputer is used to fill missing values in the dataset.For model building, LogisticRegression is used to build a
+classification model, RandomForestClassifier is used to combine multiple decision trees to make predictions, DecisionTreeClassifier is used to classify data based on 
+different conditions, and SVC is used to build a Support Vector Machine classification model. clone is used to create a fresh copy of an existing model without 
+carrying its trained values. cross_val_score is used to check model performance across different portions of the training data. RandomizedSearchCV is used to find
+good model settings by testing randomly selected combinations, and StratifiedKFold is used to divide the data while maintaining a similar class distribution in each
+fold.Finally, different evaluation metrics are imported from sklearn.metrics to measure how well the models perform. accuracy_score measures the overall correct
+predictions, precision_score measures how many predicted positive cases are actually positive, recall_score measures how many actual positive cases are correctly 
+identified, and f1_score calculates a balance between precision and recall. roc_auc_score measures how well the model separates different classes, 
+ average_precision_score evaluates the model's precision and recall performance. precision_recall_curve helps to find the relationship between precision and 
+recall at different thresholds. confusion_matrix shows the correct and incorrect predictions, and classification_report gives a detailed summary of precision, recall, 
+F1-score and support for each class.
