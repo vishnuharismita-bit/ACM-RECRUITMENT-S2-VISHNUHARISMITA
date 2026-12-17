@@ -1,8 +1,0 @@
-Task-3-Steel Defect Classification:
-Required libraries:
-numpy
-pandas
-matplotlib
-seaborn
-scikit-learn
-ucimlrepo
